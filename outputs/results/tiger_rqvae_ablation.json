@@ -1,0 +1,77 @@
+[
+  {
+    "codebook_size": 64,
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 12,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k64_best.pt",
+    "total_loss": 0.002012219124569679,
+    "reconstruction_loss": 0.0015800696667746862,
+    "quantization_loss": 0.000412109665659258,
+    "usage_loss": 0.002003982640857745,
+    "used_codes_per_layer": [
+      28,
+      55,
+      60
+    ],
+    "utilization": [
+      0.4375,
+      0.859375,
+      0.9375
+    ],
+    "unique_sids": 3251,
+    "collisions": 1093,
+    "collision_rate": 0.2516114180478821,
+    "max_collision_group_size": 22
+  },
+  {
+    "codebook_size": 128,
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 11,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k128_best.pt",
+    "total_loss": 0.0019288799962591428,
+    "reconstruction_loss": 0.0015654153804574333,
+    "quantization_loss": 0.00035231723889629624,
+    "usage_loss": 0.0011147348223936712,
+    "used_codes_per_layer": [
+      34,
+      83,
+      103
+    ],
+    "utilization": [
+      0.265625,
+      0.6484375,
+      0.8046875
+    ],
+    "unique_sids": 3593,
+    "collisions": 751,
+    "collision_rate": 0.17288213627992632,
+    "max_collision_group_size": 22
+  },
+  {
+    "codebook_size": 256,
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 13,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k256_best.pt",
+    "total_loss": 0.001891937850362194,
+    "reconstruction_loss": 0.0014836969999785143,
+    "quantization_loss": 0.0004013423333253238,
+    "usage_loss": 0.0006898521262600084,
+    "used_codes_per_layer": [
+      51,
+      148,
+      181
+    ],
+    "utilization": [
+      0.19921875,
+      0.578125,
+      0.70703125
+    ],
+    "unique_sids": 3768,
+    "collisions": 576,
+    "collision_rate": 0.13259668508287292,
+    "max_collision_group_size": 22
+  }
+]

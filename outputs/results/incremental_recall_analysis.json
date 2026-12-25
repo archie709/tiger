@@ -1,0 +1,154 @@
+{
+  "num_users": 8317,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "results": {
+    "10": {
+      "tiger_vs_itemcf": {
+        "candidate_overlap": {
+          "total_intersection_size": 5896,
+          "average_intersection_size": 0.7089094625465914,
+          "overlap_rate": 0.07089094625465914
+        },
+        "unique_candidates": {
+          "average_tiger_only": 9.291090537453409,
+          "average_itemcf_only": 9.290609594805819
+        },
+        "hit_decomposition": {
+          "both_hit": 211,
+          "tiger_only_hit": 303,
+          "itemcf_only_hit": 264,
+          "neither_hit": 7539
+        },
+        "incremental_hits": 303,
+        "incremental_recall": 0.03643140555488758,
+        "net_incremental_recall": 0.004689190813995431,
+        "union_oracle_recall": 0.09354334495611398
+      },
+      "tiger_vs_twotower": {
+        "candidate_overlap": {
+          "total_intersection_size": 4933,
+          "average_intersection_size": 0.5931225201394734,
+          "overlap_rate": 0.05931225201394734
+        },
+        "unique_candidates": {
+          "average_tiger_only": 9.406877479860526,
+          "average_twotower_only": 9.406877479860526
+        },
+        "hit_decomposition": {
+          "both_hit": 157,
+          "tiger_only_hit": 357,
+          "twotower_only_hit": 177,
+          "neither_hit": 7626
+        },
+        "incremental_hits": 357,
+        "incremental_recall": 0.042924131297342794,
+        "net_incremental_recall": 0.021642419141517374,
+        "union_oracle_recall": 0.08308284237104725
+      },
+      "three_way_union": {
+        "oracle_hits": 881,
+        "oracle_recall": 0.10592761813153781
+      }
+    },
+    "20": {
+      "tiger_vs_itemcf": {
+        "candidate_overlap": {
+          "total_intersection_size": 11766,
+          "average_intersection_size": 1.4146927978838524,
+          "overlap_rate": 0.07073463989419261
+        },
+        "unique_candidates": {
+          "average_tiger_only": 18.585307202116148,
+          "average_itemcf_only": 18.583263195863893
+        },
+        "hit_decomposition": {
+          "both_hit": 274,
+          "tiger_only_hit": 445,
+          "itemcf_only_hit": 350,
+          "neither_hit": 7248
+        },
+        "incremental_hits": 445,
+        "incremental_recall": 0.05350486954430684,
+        "net_incremental_recall": 0.01142238788024528,
+        "union_oracle_recall": 0.12853192256823373
+      },
+      "tiger_vs_twotower": {
+        "candidate_overlap": {
+          "total_intersection_size": 11344,
+          "average_intersection_size": 1.3639533485631838,
+          "overlap_rate": 0.06819766742815919
+        },
+        "unique_candidates": {
+          "average_tiger_only": 18.636046651436818,
+          "average_twotower_only": 18.636046651436818
+        },
+        "hit_decomposition": {
+          "both_hit": 228,
+          "tiger_only_hit": 491,
+          "twotower_only_hit": 237,
+          "neither_hit": 7361
+        },
+        "incremental_hits": 491,
+        "incremental_recall": 0.0590357099915835,
+        "net_incremental_recall": 0.03053985812191896,
+        "union_oracle_recall": 0.11494529277383672
+      },
+      "three_way_union": {
+        "oracle_hits": 1197,
+        "oracle_recall": 0.14392208729109054
+      }
+    },
+    "50": {
+      "tiger_vs_itemcf": {
+        "candidate_overlap": {
+          "total_intersection_size": 35206,
+          "average_intersection_size": 4.233016712757004,
+          "overlap_rate": 0.08466033425514008
+        },
+        "unique_candidates": {
+          "average_tiger_only": 45.766983287242994,
+          "average_itemcf_only": 45.70770710592762
+        },
+        "hit_decomposition": {
+          "both_hit": 420,
+          "tiger_only_hit": 673,
+          "itemcf_only_hit": 507,
+          "neither_hit": 6717
+        },
+        "incremental_hits": 673,
+        "incremental_recall": 0.08091860045689551,
+        "net_incremental_recall": 0.01995911987495491,
+        "union_oracle_recall": 0.19237705903570998
+      },
+      "tiger_vs_twotower": {
+        "candidate_overlap": {
+          "total_intersection_size": 38221,
+          "average_intersection_size": 4.595527233377419,
+          "overlap_rate": 0.09191054466754839
+        },
+        "unique_candidates": {
+          "average_tiger_only": 45.40447276662258,
+          "average_twotower_only": 45.40447276662258
+        },
+        "hit_decomposition": {
+          "both_hit": 364,
+          "tiger_only_hit": 729,
+          "twotower_only_hit": 405,
+          "neither_hit": 6819
+        },
+        "incremental_hits": 729,
+        "incremental_recall": 0.08765179752314536,
+        "net_incremental_recall": 0.03895635445473127,
+        "union_oracle_recall": 0.18011302152218348
+      },
+      "three_way_union": {
+        "oracle_hits": 1839,
+        "oracle_recall": 0.22111338222916918
+      }
+    }
+  }
+}

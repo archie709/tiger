@@ -1,0 +1,86 @@
+{
+  "config": {
+    "betas": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "seed": 42,
+    "threads": 4,
+    "rqvae": {
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "latent_dim": 64,
+      "codebook_sizes": [
+        256,
+        256,
+        256
+      ],
+      "codebook_init": "kmeans",
+      "usage_weight": 0.01
+    },
+    "tiger": {
+      "epochs": 50,
+      "batch_size": 128,
+      "lr": 0.001,
+      "hidden_dim": 128,
+      "num_layers": 3,
+      "num_heads": 4,
+      "ffn_dim": 512,
+      "dropout": 0.1
+    },
+    "retrieval": {
+      "beam_size": 50,
+      "max_beam_size": 1600,
+      "topk": 50,
+      "batch_size": 512
+    },
+    "selection": "validation Recall@50, then NDCG@50, then smaller beta"
+  },
+  "inputs_sha256": {
+    "data/processed/train.json": "3f3357024d9df051a45085a7c85b8ac9c5731a7d4b0506c73b2c128b3778eaa2",
+    "data/processed/val.json": "ce037cfcdfb5baa8804404a1dcbc828686d632735bd77d9d51ef6828189af94c",
+    "data/processed/test.json": "ef3930cdf70b357260460c8e8f84f907d721f9e4ce5841b9e6af80aa78a943d7",
+    "data/processed/tiger/item_semantic_embeddings.npy": "d744743b5fe9f3d7719935025687bcc5a8e1b947c0fac7d29dea12b601087881",
+    "data/processed/tiger/item_ids.json": "e0192e0d20b2aa08e21dfec7427a845d4420e8a228337afd3909ea36acb49de0"
+  },
+  "sources_sha256": {
+    "src/retrieval/tiger/generation/build_generation_data.py": "2e7fd5af316a045050fb896efcde338771d59e44e12019fae7bf5f51b9a776f0",
+    "src/retrieval/tiger/generation/build_sid_sequences.py": "788f0b4728ecae26628a3afc24380814caec2436f18699e3727fde1cefd35a3a",
+    "src/retrieval/tiger/generation/model.py": "668030c790f3de25deefd5ff750d3b098671b1026e205613121b8c82e152cdd4",
+    "src/retrieval/tiger/generation/retrieve.py": "bb967585e54d033beedf20612c0b92ec46f4edf30144fa1efe8713d9041d89f6",
+    "src/retrieval/tiger/generation/train.py": "cf03b167acdead35907e20cb19bc07bd8aff8d2b7d05fd30fd56f875bef7eb84",
+    "src/retrieval/tiger/sid/analyze_collisions.py": "9cd8011dee69e4713f2e16d02368290ac1dfa0d94c8f5d22b7dad4fb2b1055f3",
+    "src/retrieval/tiger/sid/build_item_embeddings.py": "871f0de08019fc5d71b6f49f412aa0e9b2aea3108a655503033ca68e33cdfe05",
+    "src/retrieval/tiger/sid/export_sid.py": "0e231e1ecdf01029f99d3ea7b9676d044fd1b2944892c954b3dc0cc373d7691b",
+    "src/retrieval/tiger/sid/rqvae.py": "ee9f6d59df5e363e59819600582719bfea10320a48410fa58ff6267a872fcdcc",
+    "src/retrieval/tiger/sid/run_rqvae_ablation.py": "01d4f4c4c1d98950819a59a2880ea6d60fee6d8a5e48d4d6269e1a57bfb08b08",
+    "src/retrieval/tiger/sid/train_rqvae.py": "bd0e10ca8f7c320308e9047ae2b99ce031ec4bee57fa6f26d9054840a49b6005",
+    "src/evaluation/evaluate.py": "062d935c0ac818fa88aa949c5633f4045387a72de74b5cb3c466a2ba097bd0e1",
+    "experiments/commitment_beta/run.py": "07ef8b8a0152b2330947b96de1109ffc0719bde0ad70efa2cb34313ad8b0f053"
+  },
+  "environment": {
+    "python": "3.11.4",
+    "torch": "2.6.0+cu126",
+    "numpy": "1.24.3",
+    "device": "cuda",
+    "gpu": "NVIDIA A800 80GB PCIe",
+    "visible_devices": "2",
+    "threads": 4
+  },
+  "rqvae_origin": {
+    "directory": "experiments/commitment_beta/results",
+    "manifest_sha256": "4e07de1d8da6d3d98c01060f62ada5d85c09625b8fe490ee68d635b5bb2068be",
+    "environment": {
+      "python": "3.11.4",
+      "torch": "2.6.0+cu126",
+      "numpy": "1.24.3",
+      "device": "cpu",
+      "threads": 4
+    }
+  },
+  "continuation_source_sha256": "bdf0bd2071afc502c0554861f9c3285553f231632c2faae4c8a637a06f31c7ff"
+}

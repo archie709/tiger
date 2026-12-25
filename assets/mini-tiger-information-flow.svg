@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="900" viewBox="0 0 1540 900" role="img" aria-labelledby="title desc"><title id="title">Mini TIGER: semantic IDs to generative retrieval</title><desc id="desc">Offline text encoding and residual quantization produce an item to SID table. The table encodes user histories and resolves generated SIDs to candidate items. Independent retrievers are compared offline, without an implemented fusion stage.</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#657789"/></marker></defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#293b4b} .small{font-size:16px;fill:#657789} .label{font-size:19px;font-weight:600} .heading{font-size:22px;font-weight:700} .line{fill:none;stroke:#657789;stroke-width:1.7;marker-end:url(#arrow)} .lookup{fill:none;stroke:#7b9b94;stroke-width:1.7;stroke-dasharray:6 5;marker-end:url(#arrow)}</style><rect width="1540" height="900" fill="white"/>
+<text x="35" y="33" class="heading" text-anchor="start">a   Mini TIGER information flow</text>
+<rect x="30" y="52" width="1480" height="259" rx="12" fill="#f3f8f6" stroke="#d8e8e1" stroke-width="1.3"/>
+<text x="51" y="84" class="heading" text-anchor="start">1   Offline semantic ID construction</text>
+<text x="1485" y="83" class="small" text-anchor="end">Catalog-side • built before retrieval</text>
+<rect x="55" y="129" width="190" height="108" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="150.0" y="159" class="label" text-anchor="middle">Product text</text>
+<text x="150.0" y="185" class="small" text-anchor="middle">Title · brand · category</text>
+<text x="150" y="211" class="small" text-anchor="middle">Description · features</text>
+<path d="M245 181 H280" class="line"/>
+<rect x="282" y="129" width="195" height="108" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="379.5" y="159" class="label" text-anchor="middle">Text encoder</text>
+<text x="379.5" y="185" class="small" text-anchor="middle">all-MiniLM-L6-v2</text>
+<text x="379" y="211" class="small" text-anchor="middle">384-d embedding</text>
+<path d="M477 181 H513" class="line"/>
+<rect x="515" y="107" width="575" height="170" rx="7" fill="#fff" stroke="#afcbbf" stroke-width="1.3"/>
+<text x="534" y="134" class="label" text-anchor="start">RQ-VAE</text>
+<rect x="534" y="157" width="110" height="64" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="589.0" y="187" class="label" text-anchor="middle">Encoder</text>
+<path d="M644 189 H674" class="line"/>
+<rect x="678" y="157" width="87" height="64" rx="7" fill="#e5f1eb" stroke="#c6d1d5" stroke-width="1.3"/>
+<text x="721" y="184" class="label" text-anchor="middle">Q1</text>
+<text x="721" y="207" class="small" text-anchor="middle">code 1</text>
+<path d="M765 189 H803" class="line"/>
+<rect x="808" y="157" width="87" height="64" rx="7" fill="#ebf0f8" stroke="#c6d1d5" stroke-width="1.3"/>
+<text x="851" y="184" class="label" text-anchor="middle">Q2</text>
+<text x="851" y="207" class="small" text-anchor="middle">code 2</text>
+<path d="M895 189 H933" class="line"/>
+<rect x="938" y="157" width="87" height="64" rx="7" fill="#fcf0de" stroke="#c6d1d5" stroke-width="1.3"/>
+<text x="981" y="184" class="label" text-anchor="middle">Q3</text>
+<text x="981" y="207" class="small" text-anchor="middle">code 3</text>
+<text x="802" y="253" class="small" text-anchor="middle">Residual quantization: rₗ₊₁ = rₗ − eₗ</text>
+<path d="M1090 181 H1131" class="line"/>
+<rect x="1135" y="107" width="345" height="170" rx="7" fill="#fff" stroke="#afcbbf" stroke-width="1.3"/>
+<text x="1307" y="135" class="label" text-anchor="middle">Item ↔ SID lookup table</text>
+<text x="1160" y="178" class="small" text-anchor="start">item A</text>
+<rect x="1255" y="155" width="32" height="32" rx="4" fill="#d4e9e0" stroke="none" stroke-width="1.3"/>
+<text x="1271.0" y="177.0" class="small" text-anchor="middle">12</text>
+<rect x="1292" y="155" width="32" height="32" rx="4" fill="#dce5f4" stroke="none" stroke-width="1.3"/>
+<text x="1308.0" y="177.0" class="small" text-anchor="middle">7</text>
+<rect x="1329" y="155" width="32" height="32" rx="4" fill="#f5dfbe" stroke="none" stroke-width="1.3"/>
+<text x="1345.0" y="177.0" class="small" text-anchor="middle">31</text>
+<text x="1160" y="223" class="small" text-anchor="start">item B</text>
+<rect x="1255" y="200" width="32" height="32" rx="4" fill="#d4e9e0" stroke="none" stroke-width="1.3"/>
+<text x="1271.0" y="222.0" class="small" text-anchor="middle">12</text>
+<rect x="1292" y="200" width="32" height="32" rx="4" fill="#dce5f4" stroke="none" stroke-width="1.3"/>
+<text x="1308.0" y="222.0" class="small" text-anchor="middle">7</text>
+<rect x="1329" y="200" width="32" height="32" rx="4" fill="#f5dfbe" stroke="none" stroke-width="1.3"/>
+<text x="1345.0" y="222.0" class="small" text-anchor="middle">9</text>
+<text x="1307" y="257" class="small" text-anchor="middle">Illustrative codes • 3 levels</text>
+<text x="54" y="294" class="small" text-anchor="start">RQ-VAE is trained offline; the exported SID table is reused for both history encoding and candidate resolution.</text>
+<path d="M1193 277 V341 H750 V446 H365 V456" class="lookup"/>
+<rect x="652" y="329" width="222" height="24" rx="0" fill="white" stroke="none" stroke-width="1.3"/>
+<text x="763" y="347" class="small" text-anchor="middle">Item → SID lookup</text>
+<path d="M1405 277 V368 H1220 V456" class="lookup"/>
+<rect x="1243" y="356" width="180" height="24" rx="0" fill="white" stroke="none" stroke-width="1.3"/>
+<text x="1333" y="374" class="small" text-anchor="middle">SID → items lookup</text>
+<rect x="30" y="395" width="1480" height="272" rx="12" fill="#f6f8fc" stroke="#dde4ee" stroke-width="1.3"/>
+<text x="51" y="428" class="heading" text-anchor="start">2   History-conditioned generative retrieval</text>
+<path d="M750 395 V446 H365 V456" class="lookup"/>
+<path d="M1220 395 V456" class="lookup"/>
+<rect x="54" y="459" width="175" height="100" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="141.5" y="489" class="label" text-anchor="middle">User history</text>
+<text x="141.5" y="515" class="small" text-anchor="middle">i₁ → i₂ → … → iₜ</text>
+<text x="141" y="541" class="small" text-anchor="middle">Chronological items</text>
+<path d="M229 508 H265" class="line"/>
+<rect x="269" y="459" width="193" height="100" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="365.5" y="489" class="label" text-anchor="middle">History encoding</text>
+<text x="365.5" y="515" class="small" text-anchor="middle">Item IDs → SID tokens</text>
+<text x="365" y="541" class="small" text-anchor="middle">BOS / SEP added</text>
+<path d="M462 508 H501" class="line"/>
+<rect x="505" y="459" width="225" height="100" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="617.5" y="489" class="label" text-anchor="middle">Transformer</text>
+<text x="617.5" y="515" class="small" text-anchor="middle">Decoder-only · causal</text>
+<text x="617" y="541" class="small" text-anchor="middle">Next-SID prediction</text>
+<path d="M730 508 H768" class="line"/>
+<rect x="772" y="459" width="255" height="100" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="899.5" y="489" class="label" text-anchor="middle">Autoregressive decoding</text>
+<text x="899.5" y="515" class="small" text-anchor="middle">ŝ₁ → ŝ₂ → ŝ₃</text>
+<text x="899" y="541" class="small" text-anchor="middle">Beam search</text>
+<path d="M1027 508 H1067" class="line"/>
+<rect x="1071" y="459" width="268" height="100" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="1205.0" y="489" class="label" text-anchor="middle">Candidate resolution</text>
+<text x="1205.0" y="515" class="small" text-anchor="middle">SID → item set</text>
+<text x="1205" y="541" class="small" text-anchor="middle">Filter invalid / seen items</text>
+<path d="M1339 508 H1372" class="line"/>
+<rect x="1376" y="459" width="107" height="100" rx="7" fill="#fcf0de" stroke="#d8b987" stroke-width="1.3"/>
+<text x="1429" y="494" class="label" text-anchor="middle">Top-K</text>
+<text x="1429" y="522" class="small" text-anchor="middle">items</text>
+<rect x="281" y="587" width="26" height="26" rx="4" fill="#d4e9e0" stroke="none" stroke-width="1.3"/>
+<text x="294.0" y="606.0" class="small" text-anchor="middle">12</text>
+<rect x="312" y="587" width="26" height="26" rx="4" fill="#dce5f4" stroke="none" stroke-width="1.3"/>
+<text x="325.0" y="606.0" class="small" text-anchor="middle">7</text>
+<rect x="343" y="587" width="26" height="26" rx="4" fill="#f5dfbe" stroke="none" stroke-width="1.3"/>
+<text x="356.0" y="606.0" class="small" text-anchor="middle">31</text>
+<rect x="393" y="587" width="26" height="26" rx="4" fill="#d4e9e0" stroke="none" stroke-width="1.3"/>
+<text x="406.0" y="606.0" class="small" text-anchor="middle">12</text>
+<rect x="424" y="587" width="26" height="26" rx="4" fill="#dce5f4" stroke="none" stroke-width="1.3"/>
+<text x="437.0" y="606.0" class="small" text-anchor="middle">7</text>
+<rect x="455" y="587" width="26" height="26" rx="4" fill="#f5dfbe" stroke="none" stroke-width="1.3"/>
+<text x="468.0" y="606.0" class="small" text-anchor="middle">9</text>
+<text x="385" y="639" class="small" text-anchor="middle">SID history (schematic)</text>
+<text x="899" y="596" class="small" text-anchor="middle">Level-wise token constraints</text>
+<text x="899" y="621" class="small" text-anchor="middle">One code generated per level</text>
+<text x="1205" y="596" class="small" text-anchor="middle">Shared SID → multiple items</text>
+<text x="1205" y="621" class="small" text-anchor="middle">Rank by generated SID score</text>
+<text x="35" y="711" class="heading" text-anchor="start">b   Independent retrieval and complementarity analysis</text>
+<rect x="30" y="730" width="1480" height="118" rx="10" fill="#fafbfc" stroke="#dce2e7" stroke-width="1.3"/>
+<text x="55" y="760" class="label" text-anchor="start">Shared split &amp; history protocol</text>
+<text x="55" y="792" class="small" text-anchor="start">Popularity / ItemCF / Two-Tower</text>
+<text x="55" y="819" class="small" text-anchor="start">Mini TIGER</text>
+<path d="M406 792 H454" class="line"/>
+<rect x="458" y="754" width="222" height="68" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="569.0" y="784" class="label" text-anchor="middle">Separate Top-K lists</text>
+<text x="569.0" y="810" class="small" text-anchor="middle">No candidate fusion</text>
+<path d="M680 789 H724" class="line"/>
+<rect x="728" y="754" width="319" height="68" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="887.5" y="784" class="label" text-anchor="middle">Accuracy &amp; complementarity</text>
+<text x="887.5" y="810" class="small" text-anchor="middle">Recall / NDCG · overlap · unique hits</text>
+<path d="M1047 789 H1090" class="line"/>
+<rect x="1094" y="754" width="389" height="68" rx="7" fill="#fff" stroke="#b6c6cb" stroke-width="1.3"/>
+<text x="1288.5" y="784" class="label" text-anchor="middle">Candidate-union analysis</text>
+<text x="1288.5" y="810" class="small" text-anchor="middle">Oracle recall on the union of Top-K lists</text>
+<path d="M37 877 H79" class="line"/>
+<text x="91" y="883" class="small" text-anchor="start">Data flow</text>
+<path d="M220 877 H262" class="lookup"/>
+<text x="274" y="883" class="small" text-anchor="start">Exported lookup dependency</text>
+<text x="1504" y="883" class="small" text-anchor="end">Token colors denote SID levels; codes are illustrative.</text>
+</svg>

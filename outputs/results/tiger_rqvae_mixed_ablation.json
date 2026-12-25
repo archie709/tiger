@@ -1,0 +1,118 @@
+[
+  {
+    "codebook_sizes": [
+      64,
+      256,
+      256
+    ],
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 13,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k64-256-256_best.pt",
+    "total_loss": 0.0019221134950333097,
+    "reconstruction_loss": 0.0015160347588881714,
+    "quantization_loss": 0.0003923711888569289,
+    "usage_loss": 0.0013707540991491404,
+    "used_codes_per_layer": [
+      32,
+      136,
+      187
+    ],
+    "utilization": [
+      0.5,
+      0.53125,
+      0.73046875
+    ],
+    "unique_sids": 3624,
+    "collisions": 720,
+    "collision_rate": 0.16574585635359115,
+    "max_collision_group_size": 22
+  },
+  {
+    "codebook_sizes": [
+      64,
+      128,
+      256
+    ],
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 12,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k64-128-256_best.pt",
+    "total_loss": 0.0019362200693438312,
+    "reconstruction_loss": 0.0015353275092942966,
+    "quantization_loss": 0.00038628090687763307,
+    "usage_loss": 0.0014611645301539815,
+    "used_codes_per_layer": [
+      34,
+      90,
+      181
+    ],
+    "utilization": [
+      0.53125,
+      0.703125,
+      0.70703125
+    ],
+    "unique_sids": 3552,
+    "collisions": 792,
+    "collision_rate": 0.18232044198895028,
+    "max_collision_group_size": 26
+  },
+  {
+    "codebook_sizes": [
+      128,
+      128,
+      256
+    ],
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 14,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k128-128-256_best.pt",
+    "total_loss": 0.0019202271140219976,
+    "reconstruction_loss": 0.0014847253947081404,
+    "quantization_loss": 0.00042643577718428076,
+    "usage_loss": 0.0009065930347616954,
+    "used_codes_per_layer": [
+      41,
+      92,
+      189
+    ],
+    "utilization": [
+      0.3203125,
+      0.71875,
+      0.73828125
+    ],
+    "unique_sids": 3616,
+    "collisions": 728,
+    "collision_rate": 0.16758747697974216,
+    "max_collision_group_size": 24
+  },
+  {
+    "codebook_sizes": [
+      128,
+      256,
+      256
+    ],
+    "codebook_init": "kmeans",
+    "usage_weight": 0.01,
+    "best_epoch": 12,
+    "checkpoint": "checkpoints/tiger_rqvae_v1_k128-256-256_best.pt",
+    "total_loss": 0.001906625720677455,
+    "reconstruction_loss": 0.0015009222406393147,
+    "quantization_loss": 0.0003969350468039746,
+    "usage_loss": 0.0008768399327935078,
+    "used_codes_per_layer": [
+      33,
+      130,
+      184
+    ],
+    "utilization": [
+      0.2578125,
+      0.5078125,
+      0.71875
+    ],
+    "unique_sids": 3631,
+    "collisions": 713,
+    "collision_rate": 0.16413443830570904,
+    "max_collision_group_size": 26
+  }
+]

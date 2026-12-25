@@ -1,0 +1,60 @@
+{
+  "config": {
+    "seed": 42,
+    "threads": 4,
+    "rqvae": {
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "latent_dim": 64,
+      "codebook_sizes": [
+        256,
+        256,
+        256
+      ],
+      "codebook_init": "kmeans",
+      "usage_weight": 0.01
+    },
+    "tiger": {
+      "epochs": 50,
+      "batch_size": 128,
+      "lr": 0.001,
+      "hidden_dim": 128,
+      "num_layers": 3,
+      "num_heads": 4,
+      "ffn_dim": 512,
+      "dropout": 0.1
+    },
+    "retrieval": {
+      "beam_size": 50,
+      "max_beam_size": 1600,
+      "topk": 50,
+      "batch_size": 512
+    },
+    "selection": "validation Recall@50, then NDCG@50, then smaller beta",
+    "betas": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4,
+      6,
+      8,
+      10,
+      20
+    ]
+  },
+  "test_policy": "validation_only",
+  "inputs_sha256": {
+    "data/processed/train.json": "3f3357024d9df051a45085a7c85b8ac9c5731a7d4b0506c73b2c128b3778eaa2",
+    "data/processed/val.json": "ce037cfcdfb5baa8804404a1dcbc828686d632735bd77d9d51ef6828189af94c",
+    "data/processed/test.json": "ef3930cdf70b357260460c8e8f84f907d721f9e4ce5841b9e6af80aa78a943d7",
+    "data/processed/tiger/item_semantic_embeddings.npy": "d744743b5fe9f3d7719935025687bcc5a8e1b947c0fac7d29dea12b601087881",
+    "data/processed/tiger/item_ids.json": "e0192e0d20b2aa08e21dfec7427a845d4420e8a228337afd3909ea36acb49de0"
+  },
+  "origins": {
+    "experiments/commitment_beta/results_gpu": "66023e09593079918fd0c3d60b522a06d9279b43d3128f779fe210d2c65b8ba3",
+    "experiments/commitment_beta/results_extended_gpu": "3d98052773d5f4907af22053511da84034cbc220082cd78fb2d2b16338b07a3f"
+  }
+}

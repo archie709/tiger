@@ -1,0 +1,14 @@
+{
+  "beta": 2.0,
+  "criterion": "validation Recall@50, then NDCG@50, then smaller beta",
+  "validation_metrics": {
+    "num_users": 8317,
+    "Recall@10": 0.08717085487555609,
+    "NDCG@10": 0.054356350716194005,
+    "Recall@20": 0.11650835637850186,
+    "NDCG@20": 0.0617548125101475,
+    "Recall@50": 0.17482265239870146,
+    "NDCG@50": 0.07330258080443611
+  },
+  "scope": "validation_only"
+}

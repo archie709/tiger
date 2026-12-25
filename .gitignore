@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+
+# External raw data and reproducible intermediate artifacts
+data/raw/
+data/processed/
+
+# Model weights
+checkpoints/
+
+# Generated experiment artifacts
+experiments/**/*.pt
+experiments/**/*.log
+experiments/**/*.lock
+experiments/**/*.done.json
+experiments/**/generation_*.json
+experiments/**/item_sids.json
+experiments/**/*_topk.json

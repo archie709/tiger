@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Mini TIGER Recommendation Pipeline</title>
+  <desc id="svg-desc">Amazon reviews provide chronological interaction histories for three parallel traditional retrievers and the Mini TIGER user-side pipeline. Product metadata independently provides text used to learn hierarchical semantic IDs. All Top-K candidates are evaluated with one offline protocol.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-dependency" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#A78BFA"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #0F172A; }
+      .page-title { font-size: 28px; font-weight: 600; text-anchor: middle; }
+      .page-subtitle { font-size: 14px; font-weight: 400; fill: #64748B; text-anchor: middle; }
+      .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; fill: #64748B; }
+      .region-title { font-size: 18px; font-weight: 600; }
+      .region-subtitle { font-size: 12px; font-weight: 400; fill: #64748B; }
+      .lane-title { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; }
+      .node-title { font-size: 15px; font-weight: 600; text-anchor: middle; }
+      .node-detail { font-size: 12px; font-weight: 400; fill: #64748B; text-anchor: middle; }
+      .dependency-label { font-size: 11px; font-weight: 400; fill: #7C3AED; text-anchor: middle; }
+      .region { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; rx: 12; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; rx: 9; }
+      .card-source { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1.2; rx: 9; }
+      .card-blue { fill: #EFF6FF; stroke: #93C5FD; stroke-width: 1.2; rx: 9; }
+      .card-purple { fill: #F5F3FF; stroke: #C4B5FD; stroke-width: 1.2; rx: 9; }
+      .card-teal { fill: #F0FDFA; stroke: #99F6E4; stroke-width: 1.2; rx: 9; }
+      .flow { fill: none; stroke: #94A3B8; stroke-width: 1.4; marker-end: url(#arrow); vector-effect: non-scaling-stroke; }
+      .bus { fill: none; stroke: #94A3B8; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+      .dependency { fill: none; stroke: #C4B5FD; stroke-width: 1.2; stroke-dasharray: 5 5; marker-end: url(#arrow-dependency); vector-effect: non-scaling-stroke; }
+      .port { fill: #94A3B8; }
+      .blue { fill: #2563EB; }
+      .purple { fill: #7C3AED; }
+      .teal { fill: #0F766E; }
+      .blue-text { fill: #2563EB; }
+      .purple-text { fill: #7C3AED; }
+      .teal-text { fill: #0F766E; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1050" fill="#FFFFFF"/>
+
+  <g id="title-layer">
+    <text class="page-title" x="800" y="42">Mini TIGER Recommendation Pipeline</text>
+    <text class="page-subtitle" x="800" y="68">Dual-source inputs · Parallel retrieval · Unified offline evaluation</text>
+  </g>
+
+  <!-- Data preparation layer -->
+  <g id="data-layer">
+    <text class="eyebrow" x="70" y="104">AMAZON DATA SOURCES</text>
+
+    <rect class="card-source" x="110" y="122" width="260" height="72"/>
+    <text class="node-title" x="240" y="151">Review JSON</text>
+    <text class="node-detail" x="240" y="175">User reviews · interactions</text>
+
+    <rect class="card-source" x="680" y="122" width="260" height="72"/>
+    <text class="node-title" x="810" y="151">Product Metadata</text>
+    <text class="node-detail" x="810" y="175">Titles · descriptions · categories</text>
+
+    <rect class="card" x="110" y="228" width="260" height="72"/>
+    <text class="node-title" x="240" y="257">Data Preprocessing</text>
+    <text class="node-detail" x="240" y="281">5-core filtering · ID mapping</text>
+
+    <rect class="card" x="410" y="228" width="260" height="72"/>
+    <text class="node-title" x="540" y="257">Chronological Split</text>
+    <text class="node-detail" x="540" y="281">Train / Validation / Test</text>
+
+    <path class="flow" d="M240 194 V220"/>
+    <path class="flow" d="M370 264 H402"/>
+
+    <!-- Review-derived histories split cleanly into the two retrieval regions. -->
+    <path class="bus" d="M540 300 V326 H620"/>
+    <path class="flow" d="M540 326 H330 V421"/>
+    <path class="flow" d="M620 326 V632 H662"/>
+
+    <!-- Metadata enters only the item-side representation pipeline. -->
+    <path class="flow" d="M810 194 V434"/>
+  </g>
+
+  <!-- Traditional retrieval layer -->
+  <g id="traditional-retrieval-layer">
+    <rect class="region" x="60" y="350" width="540" height="410"/>
+    <rect class="blue" x="60" y="350" width="5" height="410" rx="2.5"/>
+    <text class="region-title" x="90" y="386">Traditional Retrieval</text>
+    <text class="region-subtitle" x="90" y="407">Interaction-based candidate generation</text>
+
+    <rect class="card" x="185" y="430" width="290" height="62"/>
+    <text class="node-title" x="330" y="456">User History</text>
+    <text class="node-detail" x="330" y="478">Chronological interactions</text>
+
+    <!-- One input fan-outs to three independent retrieval models. -->
+    <path class="bus" d="M330 492 V516 H140 M140 516 H520"/>
+    <path class="flow" d="M140 516 V530"/>
+    <path class="flow" d="M330 516 V530"/>
+    <path class="flow" d="M520 516 V530"/>
+
+    <rect class="card" x="75" y="538" width="130" height="70"/>
+    <text class="node-title" x="140" y="566">Popularity</text>
+    <text class="node-detail" x="140" y="590">Global frequency</text>
+
+    <rect class="card" x="265" y="538" width="130" height="70"/>
+    <text class="node-title" x="330" y="566">ItemCF</text>
+    <text class="node-detail" x="330" y="590">Co-occurrence</text>
+
+    <rect class="card" x="455" y="538" width="130" height="70"/>
+    <text class="node-title" x="520" y="566">Two-Tower</text>
+    <text class="node-detail" x="520" y="590">Embedding · ANN</text>
+
+    <!-- Three independent outputs merge on a shared candidate bus. -->
+    <path class="bus" d="M140 608 V635 H520 M330 608 V635 M520 608 V635"/>
+    <path class="flow" d="M330 635 V661"/>
+
+    <rect class="card-blue" x="195" y="670" width="270" height="58"/>
+    <text class="node-title blue-text" x="330" y="697">Traditional Top-K</text>
+    <text class="node-detail" x="330" y="717">Merged retrieval candidates</text>
+  </g>
+
+  <!-- Mini TIGER generative retrieval layer -->
+  <g id="generative-retrieval-layer">
+    <rect class="region" x="640" y="350" width="900" height="410"/>
+    <rect class="purple" x="640" y="350" width="5" height="410" rx="2.5"/>
+    <text class="region-title" x="1090" y="386" text-anchor="middle">Mini TIGER Generative Retrieval</text>
+    <text class="region-subtitle" x="1090" y="407" text-anchor="middle">Semantic item identifiers and autoregressive next-item generation</text>
+
+    <text class="lane-title purple-text" x="1090" y="433" text-anchor="middle">ITEM-SIDE REPRESENTATION</text>
+
+    <rect class="card" x="680" y="442" width="260" height="62"/>
+    <text class="node-title" x="810" y="468">Product Text</text>
+    <text class="node-detail" x="810" y="490">Title · description · category</text>
+
+    <rect class="card" x="970" y="442" width="170" height="62"/>
+    <text class="node-title" x="1055" y="468">384-d Embedding</text>
+    <text class="node-detail" x="1055" y="490">Sentence Transformer</text>
+
+    <rect class="card" x="1170" y="442" width="150" height="62"/>
+    <text class="node-title" x="1245" y="468">RQ-VAE</text>
+    <text class="node-detail" x="1245" y="490">Residual quantization</text>
+
+    <rect class="card-purple" x="1350" y="442" width="160" height="62"/>
+    <text class="node-title purple-text" x="1430" y="468">Hierarchical SID</text>
+    <text class="node-detail" x="1430" y="490">Semantic tokens</text>
+
+    <path class="flow" d="M940 473 H962"/>
+    <path class="flow" d="M1140 473 H1162"/>
+    <path class="flow" d="M1320 473 H1342"/>
+
+    <text class="lane-title purple-text" x="670" y="550">USER-SIDE SEQUENCE MODELING</text>
+
+    <!-- Hierarchical SID supplies an encoding dependency, not the history itself. -->
+    <path class="dependency" d="M1430 504 V568 H907.5 V592"/>
+    <rect x="1070" y="548" width="218" height="20" fill="#FFFFFF"/>
+    <text class="dependency-label" x="1179" y="562">learned item-to-SID codebook</text>
+
+    <rect class="card" x="670" y="600" width="130" height="62"/>
+    <text class="node-title" x="735" y="626">User History</text>
+    <text class="node-detail" x="735" y="648">Item sequence</text>
+
+    <rect class="card" x="820" y="600" width="175" height="62"/>
+    <text class="node-title" x="907.5" y="626">Item-to-SID Mapping</text>
+    <text class="node-detail" x="907.5" y="648">Encoding lookup</text>
+
+    <rect class="card-purple" x="1015" y="600" width="135" height="62"/>
+    <text class="node-title purple-text" x="1082.5" y="626">SID Sequence</text>
+    <text class="node-detail" x="1082.5" y="648">Model input</text>
+
+    <rect class="card" x="1170" y="600" width="140" height="62"/>
+    <text class="node-title" x="1240" y="626">Transformer</text>
+    <text class="node-detail" x="1240" y="648">Next-SID prediction</text>
+
+    <rect class="card" x="1330" y="600" width="180" height="62"/>
+    <text class="node-title" x="1420" y="626">Constrained Decoding</text>
+    <text class="node-detail" x="1420" y="648">Beam Search</text>
+
+    <path class="flow" d="M800 631 H812"/>
+    <path class="flow" d="M995 631 H1007"/>
+    <path class="flow" d="M1150 631 H1162"/>
+    <path class="flow" d="M1310 631 H1322"/>
+
+    <path class="flow" d="M1420 662 V674"/>
+    <rect class="card-purple" x="1315" y="682" width="210" height="52"/>
+    <text class="node-title purple-text" x="1420" y="707">Mini TIGER Top-K</text>
+    <text class="node-detail" x="1420" y="725">Generated candidates</text>
+  </g>
+
+  <!-- Unified evaluation layer -->
+  <g id="evaluation-layer">
+    <path class="flow" d="M330 728 V778 H720 V797"/>
+    <path class="flow" d="M1420 734 V778 H880 V797"/>
+
+    <rect class="card-teal" x="650" y="805" width="300" height="64"/>
+    <text class="node-title teal-text" x="800" y="832">Unified Offline Evaluation</text>
+    <text class="node-detail" x="800" y="855">Same split · same Top-K protocol</text>
+
+    <path class="bus" d="M800 869 V892 H265 M265 892 H1335"/>
+    <path class="flow" d="M265 892 V910"/>
+    <path class="flow" d="M800 892 V910"/>
+    <path class="flow" d="M1335 892 V910"/>
+
+    <rect class="card" x="115" y="918" width="300" height="78"/>
+    <text class="node-title" x="265" y="949">Single-path Performance</text>
+    <text class="node-detail" x="265" y="975">Recall@K · NDCG@K</text>
+
+    <rect class="card" x="650" y="918" width="300" height="78"/>
+    <text class="node-title" x="800" y="949">Candidate Complementarity</text>
+    <text class="node-detail" x="800" y="975">Overlap · Unique Hits</text>
+
+    <rect class="card-teal" x="1185" y="918" width="300" height="78"/>
+    <text class="node-title teal-text" x="1335" y="949">Incremental Value</text>
+    <text class="node-detail" x="1335" y="975">Incremental Recall · Fusion</text>
+
+    <text class="page-subtitle" x="800" y="1030">One dataset · Parallel candidate generation · One evaluation protocol</text>
+  </g>
+</svg>

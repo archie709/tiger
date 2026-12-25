@@ -1,0 +1,35 @@
+{
+  "total_loss": 0.001799719722883203,
+  "reconstruction_loss": 0.0017326435727679599,
+  "quantization_loss": 4.047662381839151e-05,
+  "usage_loss": 0.002659953383276064,
+  "used_codes_per_layer": [
+    42,
+    124,
+    179
+  ],
+  "utilization": [
+    0.1640625,
+    0.484375,
+    0.69921875
+  ],
+  "unique_sids": 1507,
+  "collisions": 2837,
+  "collision_rate": 0.6530847145488029,
+  "max_collision_group_size": 64,
+  "beta": 20,
+  "best_epoch": 198,
+  "reconstruction_mse": 0.0017326435727679599,
+  "perplexity_per_layer": [
+    14.087089760935752,
+    39.66189817013942,
+    82.11652774534599
+  ],
+  "collision_item_fraction": 0.8130755064456722,
+  "items": 4344,
+  "codebook_sizes": [
+    256,
+    256,
+    256
+  ]
+}
